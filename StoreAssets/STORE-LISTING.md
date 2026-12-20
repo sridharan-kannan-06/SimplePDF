@@ -19,6 +19,7 @@ READ COMFORTABLY
 • White, sepia and night pages, plus light and dark themes
 • Focus mode and full-screen Zen mode for reading without distractions
 • Find text, follow links and jump through the table of contents
+• Select and copy text, and print all pages or just a range
 • Read aloud with the voices built into Windows; each word is marked as it is spoken
 
 MARK UP AND SIGN
@@ -71,9 +72,9 @@ Free and open source: no ads, accounts or tracking
 1. `01-read.png`: Sharp pages, with the table of contents beside them
 2. `02-annotate.png`: Highlight, underline, add notes and draw
 3. `03-read-aloud.png`: Listen while each word is marked
-4. `06-sign.png`: Draw or type your signature
-5. `04-organize.png`: Rotate, delete and reorder pages
-6. `05-night.png`: Night pages for reading in the dark
+4. `04-organize.png`: Rotate, delete and reorder pages
+5. `05-night.png`: Night pages for reading in the dark
+6. `06-sign.png`: Draw or type your signature
 
 ## Search terms (at most 7)
 
