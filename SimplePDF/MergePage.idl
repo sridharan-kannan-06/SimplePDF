@@ -1,0 +1,8 @@
+namespace SimplePDF
+{
+    [default_interface]
+    runtimeclass MergePage : Microsoft.UI.Xaml.Controls.Page
+    {
+        MergePage();
+    }
+}

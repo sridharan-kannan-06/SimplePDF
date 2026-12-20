@@ -1,0 +1,8 @@
+namespace SimplePDF
+{
+    [default_interface]
+    runtimeclass OrganizePage : Microsoft.UI.Xaml.Controls.Page
+    {
+        OrganizePage();
+    }
+}

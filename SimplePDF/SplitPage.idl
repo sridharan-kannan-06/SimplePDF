@@ -1,0 +1,8 @@
+namespace SimplePDF
+{
+    [default_interface]
+    runtimeclass SplitPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        SplitPage();
+    }
+}

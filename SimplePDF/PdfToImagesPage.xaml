@@ -1,0 +1,45 @@
+<Page
+    x:Class="SimplePDF.PdfToImagesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required"
+    AllowDrop="True" DragOver="OnFileDragOver" Drop="OnFileDrop">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <CommandBar DefaultLabelPosition="Right">
+            <AppBarButton x:Name="OpenButton" Icon="OpenFile" Label="Open PDF" Click="OnOpen" />
+            <AppBarButton x:Name="ExportButton" Icon="Save" Label="Save as pictures" Click="OnExport" IsEnabled="False" />
+            <AppBarButton x:Name="CancelButton" Icon="Cancel" Label="Cancel" Click="OnCancel" Visibility="Collapsed" />
+        </CommandBar>
+
+        <TextBlock x:Name="FileInfo" Grid.Row="1" Margin="12" TextWrapping="Wrap" />
+        <StackPanel x:Name="Options" Grid.Row="2" Margin="12,0" Orientation="Horizontal" Spacing="16" Visibility="Collapsed">
+            <TextBox x:Name="Range" Width="220" Header="Pages" PlaceholderText="All pages, or e.g. 1-3, 5" />
+            <ComboBox x:Name="FormatBox" Width="200" Header="Picture type" SelectedIndex="0">
+                <x:String>PNG (sharpest)</x:String>
+                <x:String>JPEG (smaller files)</x:String>
+            </ComboBox>
+            <ComboBox x:Name="ResolutionBox" Width="200" Header="Resolution" SelectedIndex="1">
+                <x:String>72 dpi (screen)</x:String>
+                <x:String>150 dpi (standard)</x:String>
+                <x:String>300 dpi (print)</x:String>
+            </ComboBox>
+        </StackPanel>
+        <TextBlock x:Name="Status" Grid.Row="3" Margin="12" TextWrapping="Wrap" />
+        <!-- Shown until there is something to work on. -->
+        <StackPanel x:Name="Empty" Grid.Row="4" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460" Spacing="12" Margin="24">
+            <FontIcon Glyph="&#xEDE1;" FontSize="48" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+            <TextBlock Text="Save pages as pictures" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" TextAlignment="Center" />
+            <TextBlock Text="Open a PDF (or drop one here), choose the pages and picture type, then save each page as a PNG or JPEG picture." TextWrapping="Wrap" TextAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Button Content="Open PDF" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Margin="0,4,0,0" Click="OnOpen" />
+        </StackPanel>
+        <ProgressRing x:Name="Busy" Grid.Row="4" IsActive="False" Width="48" Height="48" />
+    </Grid>
+</Page>

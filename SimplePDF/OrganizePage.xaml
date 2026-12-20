@@ -1,0 +1,70 @@
+<Page
+    x:Class="SimplePDF.OrganizePage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required" KeyboardAcceleratorPlacementMode="Hidden"
+    AllowDrop="True" DragOver="OnFileDragOver" Drop="OnFileDrop">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <CommandBar DefaultLabelPosition="Right">
+            <AppBarButton x:Name="OpenButton" Icon="OpenFile" Label="Open PDF" Click="OnOpen" />
+            <AppBarSeparator />
+            <AppBarButton x:Name="RotateLeftButton" Label="Rotate left" Click="OnRotateLeft" IsEnabled="False"
+                          ToolTipService.ToolTip="Turn the selected pages left (Ctrl+Shift+R)">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE7AD;" RenderTransformOrigin="0.5,0.5">
+                        <FontIcon.RenderTransform>
+                            <ScaleTransform ScaleX="-1" />
+                        </FontIcon.RenderTransform>
+                    </FontIcon>
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton x:Name="RotateRightButton" Label="Rotate right" Click="OnRotateRight" IsEnabled="False"
+                          ToolTipService.ToolTip="Turn the selected pages right (Ctrl+R)">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE7AD;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarButton x:Name="DeleteButton" Icon="Delete" Label="Delete" Click="OnDelete" IsEnabled="False"
+                          ToolTipService.ToolTip="Remove the selected pages (Delete)" />
+            <AppBarButton x:Name="UndoButton" Icon="Undo" Label="Undo" Click="OnUndo" IsEnabled="False"
+                          ToolTipService.ToolTip="Undo (Ctrl+Z)" />
+            <AppBarSeparator />
+            <AppBarButton x:Name="SaveButton" Icon="Save" Label="Save as..." Click="OnSave" IsEnabled="False"
+                          ToolTipService.ToolTip="Save the pages, in this order, as a new PDF (Ctrl+S)" />
+        </CommandBar>
+
+        <TextBlock x:Name="Status" Grid.Row="1" Margin="12,8,12,8" TextWrapping="Wrap" />
+
+        <!-- Items are page ids; thumbnails are drawn in code as items scroll into view. -->
+        <GridView x:Name="Pages" Grid.Row="2" Padding="12,0,12,12"
+                  SelectionMode="Extended" CanDragItems="True" CanReorderItems="True" AllowDrop="True"
+                  ContainerContentChanging="OnContainerContentChanging" SelectionChanged="OnSelectionChanged"
+                  DragItemsStarting="OnDragItemsStarting" DragItemsCompleted="OnDragItemsCompleted"
+                  AutomationProperties.Name="Pages">
+            <GridView.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Width="164" Padding="8" Spacing="6">
+                        <Grid Height="200">
+                            <Image Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Grid>
+                        <TextBlock HorizontalAlignment="Center" Style="{StaticResource CaptionTextBlockStyle}" />
+                    </StackPanel>
+                </DataTemplate>
+            </GridView.ItemTemplate>
+        </GridView>
+        <!-- Shown until there is something to work on. -->
+        <StackPanel x:Name="Empty" Grid.Row="2" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460" Spacing="12" Margin="24">
+            <FontIcon Glyph="&#xE8A9;" FontSize="48" Foreground="{ThemeResource TextFillColorTertiaryBrush}" />
+            <TextBlock Text="Organize pages" Style="{StaticResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" TextAlignment="Center" />
+            <TextBlock Text="Open a PDF (or drop one here) to rotate, delete and reorder its pages. Select pages with Ctrl or Shift, drag them to a new place, then save." TextWrapping="Wrap" TextAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Button Content="Open PDF" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Margin="0,4,0,0" Click="OnOpen" />
+        </StackPanel>
+        <ProgressRing x:Name="Busy" Grid.Row="2" IsActive="False" Width="48" Height="48" />
+    </Grid>
+</Page>

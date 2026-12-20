@@ -1,0 +1,11 @@
+namespace SimplePDF
+{
+    [default_interface]
+    runtimeclass ViewPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        ViewPage();
+        void OpenFile(Windows.Storage.StorageFile file);
+        Boolean HasUnsavedChanges{ get; };
+        void CloseWhenSaved();
+    }
+}

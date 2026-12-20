@@ -1,0 +1,8 @@
+namespace SimplePDF
+{
+    [default_interface]
+    runtimeclass PdfToImagesPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        PdfToImagesPage();
+    }
+}

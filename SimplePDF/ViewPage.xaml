@@ -1,0 +1,275 @@
+<Page
+    x:Class="SimplePDF.ViewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required" KeyboardAcceleratorPlacementMode="Hidden"
+    Loaded="OnPageLoaded" Unloaded="OnPageUnloaded"
+    AllowDrop="True" DragOver="OnFileDragOver" Drop="OnFileDrop">
+    <Page.Resources>
+        <!-- Floating bars over the pages: quiet, translucent, rounded. -->
+        <Style x:Key="FloatingBar" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource AcrylicInAppFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource ControlStrokeColorSecondaryBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="8,4" />
+        </Style>
+        <Style x:Key="QuietButton" TargetType="Button" BasedOn="{StaticResource DefaultButtonStyle}">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+
+        <CommandBar x:Name="Bar" DefaultLabelPosition="Right">
+            <CommandBar.Content>
+                <StackPanel x:Name="PageNav" Orientation="Horizontal" Margin="12,8,0,0" Visibility="Collapsed">
+                    <TextBox x:Name="PageBox" Width="64" InputScope="Number" KeyDown="OnPageBoxKeyDown"
+                             AutomationProperties.Name="Page number" ToolTipService.ToolTip="Go to page (Ctrl+G)" />
+                    <TextBlock x:Name="PageCount" Margin="8,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+            </CommandBar.Content>
+            <AppBarButton Icon="OpenFile" Label="Open" Click="OnOpen" ToolTipService.ToolTip="Open a PDF (Ctrl+O)" />
+            <AppBarButton Label="Recent files" LabelPosition="Collapsed" Width="48" ToolTipService.ToolTip="Recent files">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE81C;" />
+                </AppBarButton.Icon>
+                <AppBarButton.Flyout>
+                    <MenuFlyout x:Name="RecentMenu" Placement="Bottom" Opening="OnRecentMenuOpening" />
+                </AppBarButton.Flyout>
+            </AppBarButton>
+            <AppBarToggleButton x:Name="ContentsButton" Label="Contents" Click="OnToggleContents" IsEnabled="False"
+                                ToolTipService.ToolTip="Show the sections of this document (Ctrl+B)">
+                <AppBarToggleButton.Icon>
+                    <FontIcon Glyph="&#xE8FD;" />
+                </AppBarToggleButton.Icon>
+            </AppBarToggleButton>
+            <AppBarButton Icon="Find" Label="Find" Click="OnFind" ToolTipService.ToolTip="Find text (Ctrl+F)" />
+            <AppBarSeparator />
+            <AppBarButton Icon="ZoomOut" Label="Zoom out" LabelPosition="Collapsed" Width="48" Click="OnZoomOut" ToolTipService.ToolTip="Zoom out (Ctrl+Minus)" />
+            <AppBarButton Icon="ZoomIn" Label="Zoom in" LabelPosition="Collapsed" Width="48" Click="OnZoomIn" ToolTipService.ToolTip="Zoom in (Ctrl+Plus)" />
+            <AppBarButton Label="Fit width" Click="OnFitWidth" ToolTipService.ToolTip="Fit width (Ctrl+0)">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE9A6;" />
+                </AppBarButton.Icon>
+            </AppBarButton>
+            <AppBarSeparator />
+            <AppBarButton Icon="Highlight" Label="Highlight" Click="OnHighlight" ToolTipService.ToolTip="Highlight the selected text (Ctrl+H)" />
+            <AppBarButton Label="Annotate" ToolTipService.ToolTip="Underline, strike through, notes, drawing and signatures">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE70F;" />
+                </AppBarButton.Icon>
+                <AppBarButton.Flyout>
+                    <MenuFlyout Placement="Bottom">
+                        <MenuFlyoutItem Text="Underline" Click="OnUnderline" KeyboardAcceleratorTextOverride="Ctrl+U">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE8DC;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Text="Strikethrough" Click="OnStrikeout" KeyboardAcceleratorTextOverride="Ctrl+Shift+X">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xEDE0;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem Text="Add a note" Click="OnAddNote" KeyboardAcceleratorTextOverride="Ctrl+Shift+N">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE70B;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Text="Draw" Click="OnDraw" KeyboardAcceleratorTextOverride="Ctrl+Shift+D">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xEE56;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutSeparator />
+                        <MenuFlyoutItem Text="Sign" Click="OnSign">
+                            <MenuFlyoutItem.Icon>
+                                <FontIcon Glyph="&#xE8AC;" />
+                            </MenuFlyoutItem.Icon>
+                        </MenuFlyoutItem>
+                        <MenuFlyoutItem Text="Change my signature..." Click="OnNewSignature" />
+                    </MenuFlyout>
+                </AppBarButton.Flyout>
+            </AppBarButton>
+            <AppBarButton x:Name="SaveButton" Icon="Save" Label="Save" Click="OnSave" Visibility="Collapsed" ToolTipService.ToolTip="Save your changes into the PDF (Ctrl+S)" />
+            <AppBarButton Icon="Print" Label="Print" Click="OnPrint" ToolTipService.ToolTip="Print (Ctrl+P)" />
+            <AppBarToggleButton x:Name="ReadAloudButton" Label="Read aloud" Click="OnReadAloud" ToolTipService.ToolTip="Read the document aloud (Ctrl+Shift+U)">
+                <AppBarToggleButton.Icon>
+                    <FontIcon Glyph="&#xE767;" />
+                </AppBarToggleButton.Icon>
+            </AppBarToggleButton>
+            <AppBarButton Label="Reading mode" ToolTipService.ToolTip="Reading modes and page color">
+                <AppBarButton.Icon>
+                    <FontIcon Glyph="&#xE736;" />
+                </AppBarButton.Icon>
+                <AppBarButton.Flyout>
+                    <MenuFlyout Placement="Bottom">
+                        <MenuFlyoutItem Text="Focus mode" Icon="Page" Click="OnFocusMode" KeyboardAcceleratorTextOverride="Ctrl+Shift+F"
+                                        ToolTipService.ToolTip="Hide the toolbar and menu, keep the window" />
+                        <MenuFlyoutItem Text="Zen mode (full screen)" Icon="FullScreen" Click="OnZenMode" KeyboardAcceleratorTextOverride="F11" />
+                        <MenuFlyoutSeparator />
+                        <RadioMenuFlyoutItem x:Name="PaperWhite" Text="White pages" GroupName="Paper" Tag="0" Click="OnPaper" />
+                        <RadioMenuFlyoutItem x:Name="PaperSepia" Text="Sepia pages" GroupName="Paper" Tag="1" Click="OnPaper" />
+                        <RadioMenuFlyoutItem x:Name="PaperNight" Text="Night pages" GroupName="Paper" Tag="2" Click="OnPaper"
+                                             ToolTipService.ToolTip="Light text on dark pages, easier on the eyes at night" />
+                    </MenuFlyout>
+                </AppBarButton.Flyout>
+            </AppBarButton>
+            <CommandBar.SecondaryCommands>
+                <AppBarButton Label="Close document" Click="OnClose" KeyboardAcceleratorTextOverride="Ctrl+W" />
+                <AppBarSeparator />
+                <AppBarButton Label="Fit whole page" Click="OnFitPage" KeyboardAcceleratorTextOverride="Ctrl+1" />
+                <AppBarButton Label="Actual size (100%)" Click="OnActualSize" KeyboardAcceleratorTextOverride="Ctrl+2" />
+                <AppBarSeparator />
+                <AppBarButton Label="Undo last change" Click="OnUndoHighlight" KeyboardAcceleratorTextOverride="Ctrl+Z" />
+                <AppBarButton Label="Save a copy..." Click="OnSaveCopy" KeyboardAcceleratorTextOverride="Ctrl+Shift+S" />
+                <AppBarButton Label="Show in folder" Click="OnShowInFolder" />
+            </CommandBar.SecondaryCommands>
+        </CommandBar>
+
+        <StackPanel x:Name="FindBar" Grid.Row="1" Orientation="Horizontal" Spacing="8" Padding="12,2,12,8" Visibility="Collapsed">
+            <TextBox x:Name="FindBox" Width="280" PlaceholderText="Find in document" TextChanged="OnFindTextChanged" KeyDown="OnFindKeyDown"
+                     AutomationProperties.Name="Find in document" />
+            <Button Click="OnFindPrev" ToolTipService.ToolTip="Previous (Shift+Enter)" AutomationProperties.Name="Previous result">
+                <FontIcon Glyph="&#xE70E;" FontSize="14" />
+            </Button>
+            <Button Click="OnFindNext" ToolTipService.ToolTip="Next (Enter)" AutomationProperties.Name="Next result">
+                <FontIcon Glyph="&#xE70D;" FontSize="14" />
+            </Button>
+            <Button Click="OnFindClose" ToolTipService.ToolTip="Close (Esc)" AutomationProperties.Name="Close find">
+                <FontIcon Glyph="&#xE711;" FontSize="14" />
+            </Button>
+            <TextBlock x:Name="FindCount" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <SplitView x:Name="Split" Grid.Row="2" DisplayMode="Inline" OpenPaneLength="300" IsPaneOpen="False" PaneBackground="Transparent">
+            <SplitView.Pane>
+                <Grid>
+                    <TreeView x:Name="OutlineTree" ItemInvoked="OnOutlineInvoked" SelectionMode="Single" Margin="0,4,6,4" />
+                    <!-- Drag this edge to make the panel wider or narrower. -->
+                    <Grid x:Name="PaneGrip" Width="8" HorizontalAlignment="Right" Background="Transparent"
+                          PointerEntered="OnGripEntered" PointerExited="OnGripExited" PointerPressed="OnGripPressed"
+                          PointerMoved="OnGripMoved" PointerReleased="OnGripReleased" PointerCaptureLost="OnGripCaptureLost"
+                          AutomationProperties.Name="Resize the contents panel">
+                        <Rectangle Width="1" HorizontalAlignment="Right" Fill="{ThemeResource DividerStrokeColorDefaultBrush}" />
+                    </Grid>
+                </Grid>
+            </SplitView.Pane>
+            <Grid x:Name="Viewer" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+                <!-- Pages are placed on the Canvas by code; only the ones near the viewport exist. -->
+                <ScrollViewer x:Name="Scroll" ZoomMode="Enabled"
+                              HorizontalScrollMode="Auto" HorizontalScrollBarVisibility="Auto"
+                              VerticalScrollMode="Auto" VerticalScrollBarVisibility="Auto"
+                              IsTabStop="True" UseSystemFocusVisuals="False"
+                              ViewChanged="OnViewChanged" SizeChanged="OnViewportSizeChanged">
+                    <!-- Centered, so pages stay in the middle while a pinch zooms them out. -->
+                    <Canvas x:Name="Surface" Background="Transparent" HorizontalAlignment="Center" VerticalAlignment="Top"
+                            PointerPressed="OnSurfacePointerPressed" PointerMoved="OnSurfacePointerMoved"
+                            PointerReleased="OnSurfacePointerReleased" PointerExited="OnSurfacePointerExited"
+                            PointerCaptureLost="OnSurfacePointerCaptureLost"
+                            Tapped="OnSurfaceTapped" DoubleTapped="OnSurfaceDoubleTapped" RightTapped="OnSurfaceRightTapped" />
+                </ScrollViewer>
+
+                <!-- Start screen, shown while no document is open: a centered column. -->
+                <ScrollViewer x:Name="StartPanel" HorizontalScrollMode="Disabled" HorizontalScrollBarVisibility="Disabled">
+                    <Grid Padding="32,48,32,32">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <!-- Takes nearly everything up to its maximum; what is left goes to the sides equally. -->
+                            <ColumnDefinition Width="1000*" MaxWidth="640" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="1" Spacing="12">
+                            <TextBlock Text="SimplePDF" Style="{StaticResource TitleTextBlockStyle}" />
+                            <TextBlock Text="Open a PDF, or drop one anywhere in this window." TextWrapping="Wrap"
+                                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                            <Button Style="{StaticResource AccentButtonStyle}" Click="OnOpen" Margin="0,8,0,16">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE8E5;" FontSize="16" />
+                                    <TextBlock Text="Open a PDF" />
+                                </StackPanel>
+                            </Button>
+                            <Grid x:Name="RecentHeader" Visibility="Collapsed">
+                                <TextBlock Text="Recent" Style="{StaticResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+                                <HyperlinkButton Content="Clear list" HorizontalAlignment="Right" Click="OnClearRecent" />
+                            </Grid>
+                            <ListView x:Name="RecentList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="OnRecentClick"
+                                      Margin="-12,0,-12,0" AutomationProperties.Name="Recent files" />
+                        </StackPanel>
+                    </Grid>
+                </ScrollViewer>
+
+                <Border x:Name="LinkTip" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="8"
+                        Padding="8,4" CornerRadius="4" IsHitTestVisible="False"
+                        Background="{ThemeResource SolidBackgroundFillColorQuarternaryBrush}"
+                        BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                    <TextBlock x:Name="LinkTipText" MaxWidth="640" TextWrapping="Wrap" MaxLines="6" TextTrimming="CharacterEllipsis" FontSize="12" />
+                </Border>
+
+                <!-- Shown while drawing, adding a note or placing a signature. -->
+                <Border x:Name="ModeBar" Style="{StaticResource FloatingBar}" Visibility="Collapsed"
+                        HorizontalAlignment="Center" VerticalAlignment="Top" Margin="12,12,12,0">
+                    <!-- In a narrow window the hint wraps, so the button always stays in reach. -->
+                    <Grid ColumnSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="ModeText" Foreground="{ThemeResource TextFillColorPrimaryBrush}" VerticalAlignment="Center" Margin="4,0"
+                                   TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                        <StackPanel x:Name="InkTools" Grid.Column="1" Orientation="Horizontal" Spacing="2" Visibility="Collapsed" />
+                        <Button x:Name="ModeDone" Grid.Column="2" Content="Done" Click="OnModeDone" />
+                    </Grid>
+                </Border>
+
+                <!-- Read aloud controls. -->
+                <Border x:Name="SpeechBar" Style="{StaticResource FloatingBar}" Visibility="Collapsed"
+                        HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,16">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <Button x:Name="SpeechPause" Style="{StaticResource QuietButton}" Click="OnSpeechPause"
+                                ToolTipService.ToolTip="Pause (Ctrl+Shift+U to stop)" AutomationProperties.Name="Pause or resume">
+                            <FontIcon x:Name="SpeechPauseIcon" Glyph="&#xE769;" FontSize="16" />
+                        </Button>
+                        <Button Style="{StaticResource QuietButton}" Click="OnSpeechStop" ToolTipService.ToolTip="Stop reading"
+                                AutomationProperties.Name="Stop reading">
+                            <FontIcon Glyph="&#xE71A;" FontSize="16" />
+                        </Button>
+                        <DropDownButton x:Name="SpeechSpeed" Content="1x" Background="Transparent" BorderThickness="0"
+                                        ToolTipService.ToolTip="Reading speed" AutomationProperties.Name="Reading speed">
+                            <DropDownButton.Flyout>
+                                <MenuFlyout x:Name="SpeechSpeedMenu" Placement="Top" />
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                        <TextBlock x:Name="SpeechStatus" VerticalAlignment="Center" Margin="4,0,8,0"
+                                   Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Leave a reading mode: quiet, and only shown while the mouse moves. -->
+                <Button x:Name="ExitReading" Visibility="Collapsed" Opacity="0" Click="OnExitReading"
+                        HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,12,24,0" Padding="10,5" CornerRadius="14"
+                        Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource SurfaceStrokeColorFlyoutBrush}"
+                        ToolTipService.ToolTip="Leave reading mode (Esc)" AutomationProperties.Name="Leave reading mode">
+                    <Button.OpacityTransition>
+                        <ScalarTransition Duration="0:0:0.2" />
+                    </Button.OpacityTransition>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <FontIcon Glyph="&#xE73F;" FontSize="12" />
+                        <TextBlock Text="Exit" FontSize="12" />
+                    </StackPanel>
+                </Button>
+                <ProgressRing x:Name="Busy" IsActive="False" Width="48" Height="48" IsHitTestVisible="False" />
+            </Grid>
+        </SplitView>
+    </Grid>
+</Page>

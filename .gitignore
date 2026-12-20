@@ -1,0 +1,86 @@
+# ---- Build output ----
+x64/
+x86/
+ARM64/
+Win32/
+Debug/
+Release/
+[Bb]in/
+[Oo]bj/
+SimplePDF/x64/
+SimplePDF/ARM64/
+SimplePDF/Generated Files/
+SimplePDF/BundleArtifacts/
+
+# ---- Packaging output ----
+AppPackages/
+# Offline installer output (make-offline-package.ps1)
+Offline/
+*.msix
+*.msixbundle
+*.msixupload
+*.appx
+*.appxbundle
+*.appxupload
+*.appxsym
+
+# ---- Signing keys / certificates (never commit) ----
+*.pfx
+*.p12
+*.snk
+*.cer
+
+# ---- NuGet packages (restored automatically) ----
+packages/
+*.nupkg
+
+# ---- Visual Studio ----
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.opendb
+ipch/
+*.ipch
+*.aps
+*.ncb
+*.sdf
+*.opensdf
+*.vspscc
+*.vssscc
+enc_temp_folder/
+
+# ---- C++ build intermediates ----
+*.obj
+*.pch
+*.pdb
+*.ilk
+*.idb
+*.tlog
+*.lastbuildstate
+*.log
+*.iobj
+*.ipdb
+*.winmd
+*.exp
+*.lib
+*.exe
+*.dll
+
+# ---- Local backups / scratch ----
+backup/
+*.tgz
+*.zip
+*.bak
+*.tmp
+
+# ---- OS / editor ----
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.vscode/
+*.swp

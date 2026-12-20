@@ -1,0 +1,103 @@
+<Page
+    x:Class="SimplePDF.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    NavigationCacheMode="Required"
+    Loaded="OnLoaded" Unloaded="OnUnloaded">
+    <Page.Resources>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}" />
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="20,16" />
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock" BasedOn="{StaticResource CaptionTextBlockStyle}">
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer HorizontalScrollBarVisibility="Disabled">
+        <Grid Padding="24,24,24,40">
+            <StackPanel MaxWidth="720" Spacing="12">
+                <TextBlock Text="Settings" Style="{StaticResource TitleTextBlockStyle}" Margin="0,0,0,8" />
+
+                <TextBlock Text="Appearance" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel Spacing="16">
+                        <RadioButtons x:Name="ThemeChoice" Header="Theme" MaxColumns="3" SelectionChanged="OnThemeChanged">
+                            <x:String>Use my Windows setting</x:String>
+                            <x:String>Light</x:String>
+                            <x:String>Dark</x:String>
+                        </RadioButtons>
+                        <StackPanel Spacing="4">
+                            <RadioButtons x:Name="MenuChoice" Header="Menu when it is closed" MaxColumns="2" SelectionChanged="OnMenuChanged">
+                                <x:String>Show a strip of icons</x:String>
+                                <x:String>Hide it (only the menu button stays)</x:String>
+                            </RadioButtons>
+                        </StackPanel>
+                        <RadioButtons x:Name="PaperChoice" Header="Page color for reading" MaxColumns="3" SelectionChanged="OnPaperChanged">
+                            <x:String>White</x:String>
+                            <x:String>Sepia</x:String>
+                            <x:String>Night</x:String>
+                        </RadioButtons>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Read aloud" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel Spacing="12">
+                        <TextBlock Style="{StaticResource Note}"
+                                   Text="Read aloud uses the voices built into Windows. It works offline, and nothing you read leaves your PC. Start it with the speaker button in the reader, or Ctrl+Shift+U." />
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <ComboBox x:Name="VoiceBox" Header="Voice" MinWidth="300" SelectionChanged="OnVoiceChanged" />
+                            <ComboBox x:Name="SpeedBox" Header="Speed" MinWidth="110" SelectionChanged="OnSpeedChanged" />
+                            <Button x:Name="ListenButton" VerticalAlignment="Bottom" Click="OnListen">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE767;" FontSize="14" />
+                                    <TextBlock Text="Listen" />
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <HyperlinkButton Content="Get more voices in Windows Settings" NavigateUri="ms-settings:speech" Padding="0" />
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="Signature" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+                <Border Style="{StaticResource Card}">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock x:Name="SignatureState" VerticalAlignment="Center" TextWrapping="Wrap" />
+                        <Button x:Name="ForgetSignature" Grid.Column="1" Content="Remove saved signature" Click="OnForgetSignature" />
+                    </Grid>
+                </Border>
+
+                <TextBlock Text="About" Style="{StaticResource BodyStrongTextBlockStyle}" Margin="0,8,0,0" />
+                <Border Style="{StaticResource Card}">
+                    <StackPanel Spacing="12">
+                        <StackPanel Orientation="Horizontal" Spacing="12">
+                            <Image Source="ms-appx:///Assets/Square44x44Logo.png" Width="40" Height="40" AutomationProperties.AccessibilityView="Raw" />
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="VersionText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock Style="{StaticResource Note}" Text="Made by Sridharan Kannan" />
+                            </StackPanel>
+                        </StackPanel>
+                        <TextBlock TextWrapping="Wrap"
+                                   Text="A fast, simple PDF reader with the tools you need every day. Free and open source, with no ads, accounts or tracking. Your files stay on your PC." />
+                        <!-- Negative margin: the links' own padding would push them out of line with the text. -->
+                        <StackPanel Orientation="Horizontal" Margin="-11,0,0,0">
+                            <HyperlinkButton Content="Source code" NavigateUri="https://github.com/sridharan-kannan-06/SimplePDF" />
+                            <HyperlinkButton Content="Report a problem" NavigateUri="https://github.com/sridharan-kannan-06/SimplePDF/issues" />
+                            <HyperlinkButton Content="Privacy" NavigateUri="https://github.com/sridharan-kannan-06/SimplePDF/blob/main/PRIVACY.md" />
+                            <HyperlinkButton Content="Licenses" Click="OnLicenses" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

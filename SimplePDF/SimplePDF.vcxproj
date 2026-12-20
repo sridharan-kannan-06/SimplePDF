@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- NuGet packages (packages.config). Windows App SDK 1.8 is split into component packages, each imported here. -->
+  <PropertyGroup>
+    <Pkg>$(MSBuildThisFileDirectory)..\packages\</Pkg>
+    <PkgBuildTools>$(Pkg)Microsoft.Windows.SDK.BuildTools.10.0.26100.4654\build\Microsoft.Windows.SDK.BuildTools</PkgBuildTools>
+    <PkgMsix>$(Pkg)Microsoft.Windows.SDK.BuildTools.MSIX.1.7.20250829.1\build\Microsoft.Windows.SDK.BuildTools.MSIX</PkgMsix>
+    <PkgBase>$(Pkg)Microsoft.WindowsAppSDK.Base.1.8.251216001\build\native\Microsoft.WindowsAppSDK.Base</PkgBase>
+    <PkgInteractive>$(Pkg)Microsoft.WindowsAppSDK.InteractiveExperiences.1.8.260708001\build\native\Microsoft.WindowsAppSDK.InteractiveExperiences</PkgInteractive>
+    <PkgFoundation>$(Pkg)Microsoft.WindowsAppSDK.Foundation.1.8.260803002\build\native\Microsoft.WindowsAppSDK.Foundation</PkgFoundation>
+    <PkgWinUI>$(Pkg)Microsoft.WindowsAppSDK.WinUI.1.8.260803003\build\native\Microsoft.WindowsAppSDK.WinUI</PkgWinUI>
+    <PkgRuntime>$(Pkg)Microsoft.WindowsAppSDK.Runtime.1.8.260921001\build\native\Microsoft.WindowsAppSDK.Runtime</PkgRuntime>
+    <PkgWebView2>$(Pkg)Microsoft.Web.WebView2.1.0.3179.45\build\native\Microsoft.Web.WebView2</PkgWebView2>
+    <PkgCppWinRT>$(Pkg)Microsoft.Windows.CppWinRT.2.0.250303.1\build\native\Microsoft.Windows.CppWinRT</PkgCppWinRT>
+    <PkgPdfium>$(Pkg)bblanchon.PDFium.Win32.159.0.8152\build\native\bblanchon.PDFium.Win32</PkgPdfium>
+  </PropertyGroup>
+  <Import Project="$(PkgBuildTools).props" Condition="Exists('$(PkgBuildTools).props')" />
+  <Import Project="$(PkgMsix).props" Condition="Exists('$(PkgMsix).props')" />
+  <Import Project="$(PkgBase).props" Condition="Exists('$(PkgBase).props')" />
+  <Import Project="$(PkgInteractive).props" Condition="Exists('$(PkgInteractive).props')" />
+  <Import Project="$(PkgFoundation).props" Condition="Exists('$(PkgFoundation).props')" />
+  <Import Project="$(PkgWinUI).props" Condition="Exists('$(PkgWinUI).props')" />
+  <Import Project="$(PkgRuntime).props" Condition="Exists('$(PkgRuntime).props')" />
+  <Import Project="$(PkgCppWinRT).props" Condition="Exists('$(PkgCppWinRT).props')" />
+  <PropertyGroup Label="Globals">
+    <CppWinRTOptimized>true</CppWinRTOptimized>
+    <CppWinRTRootNamespaceAutoMerge>true</CppWinRTRootNamespaceAutoMerge>
+    <MinimalCoreWin>true</MinimalCoreWin>
+    <ProjectGuid>{6B1E0B53-6C1F-4A57-9C8B-2D7C3F4E5A61}</ProjectGuid>
+    <ProjectName>SimplePDF</ProjectName>
+    <RootNamespace>SimplePDF</RootNamespace>
+    <TargetName>$(RootNamespace)</TargetName>
+    <DefaultLanguage>en-US</DefaultLanguage>
+    <MinimumVisualStudioVersion>16.0</MinimumVisualStudioVersion>
+    <AppContainerApplication>false</AppContainerApplication>
+    <AppxPackage>true</AppxPackage>
+    <ApplicationType>Windows Store</ApplicationType>
+    <ApplicationTypeRevision>10.0</ApplicationTypeRevision>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <WindowsTargetPlatformMinVersion>10.0.17763.0</WindowsTargetPlatformMinVersion>
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <EnableMsixTooling>true</EnableMsixTooling>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <DesktopCompatible>true</DesktopCompatible>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <LinkIncremental>true</LinkIncremental>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <LinkIncremental>false</LinkIncremental>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <!-- Store packages are signed by the Store; local runs need no signature. -->
+    <AppxPackageSigningEnabled>false</AppxPackageSigningEnabled>
+    <GenerateAppInstallerFile>False</GenerateAppInstallerFile>
+    <AppxBundle>Always</AppxBundle>
+    <AppxBundlePlatforms>x64</AppxBundlePlatforms>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>$(IntDir)pch.pch</PrecompiledHeaderOutputFile>
+      <WarningLevel>Level4</WarningLevel>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ExternalWarningLevel>TurnOffAllWarnings</ExternalWarningLevel>
+      <TreatAngleIncludeAsExternal>true</TreatAngleIncludeAsExternal>
+      <AdditionalOptions>%(AdditionalOptions) /bigobj /utf-8</AdditionalOptions>
+      <PreprocessorDefinitions>WINRT_LEAN_AND_MEAN;NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Debug'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)'=='Release'">
+    <ClCompile>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+    <Link>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup Condition="'$(WindowsPackageType)'!='None' and Exists('Package.appxmanifest')">
+    <AppxManifest Include="Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </AppxManifest>
+  </ItemGroup>
+  <ItemGroup>
+    <Manifest Include="app.manifest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="pch.h" />
+    <ClInclude Include="Pdf.h" />
+    <ClInclude Include="Shell.h" />
+    <ClInclude Include="Recent.h" />
+    <ClInclude Include="Images.h" />
+    <ClInclude Include="FileList.h" />
+    <ClInclude Include="Settings.h" />
+    <ClInclude Include="Signature.h" />
+    <ClInclude Include="App.xaml.h">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MainPage.xaml.h">
+      <DependentUpon>MainPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ViewPage.xaml.h">
+      <DependentUpon>ViewPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="MergePage.xaml.h">
+      <DependentUpon>MergePage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SplitPage.xaml.h">
+      <DependentUpon>SplitPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="OrganizePage.xaml.h">
+      <DependentUpon>OrganizePage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="ImagesToPdfPage.xaml.h">
+      <DependentUpon>ImagesToPdfPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="PdfToImagesPage.xaml.h">
+      <DependentUpon>PdfToImagesPage.xaml</DependentUpon>
+    </ClInclude>
+    <ClInclude Include="SettingsPage.xaml.h">
+      <DependentUpon>SettingsPage.xaml</DependentUpon>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml" />
+    <Page Include="MainPage.xaml" />
+    <Page Include="ViewPage.xaml" />
+    <Page Include="MergePage.xaml" />
+    <Page Include="SplitPage.xaml" />
+    <Page Include="OrganizePage.xaml" />
+    <Page Include="ImagesToPdfPage.xaml" />
+    <Page Include="PdfToImagesPage.xaml" />
+    <Page Include="SettingsPage.xaml" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="Pdf.cpp" />
+    <ClCompile Include="Shell.cpp" />
+    <ClCompile Include="Recent.cpp" />
+    <ClCompile Include="Images.cpp" />
+    <ClCompile Include="Settings.cpp" />
+    <ClCompile Include="Signature.cpp" />
+    <ClCompile Include="App.xaml.cpp">
+      <DependentUpon>App.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MainPage.xaml.cpp">
+      <DependentUpon>MainPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ViewPage.xaml.cpp">
+      <DependentUpon>ViewPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="MergePage.xaml.cpp">
+      <DependentUpon>MergePage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SplitPage.xaml.cpp">
+      <DependentUpon>SplitPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="OrganizePage.xaml.cpp">
+      <DependentUpon>OrganizePage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ImagesToPdfPage.xaml.cpp">
+      <DependentUpon>ImagesToPdfPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="PdfToImagesPage.xaml.cpp">
+      <DependentUpon>PdfToImagesPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="SettingsPage.xaml.cpp">
+      <DependentUpon>SettingsPage.xaml</DependentUpon>
+    </ClCompile>
+    <ClCompile Include="ViewPage.Text.cpp" />
+    <ClCompile Include="ViewPage.Output.cpp" />
+    <ClCompile Include="ViewPage.Start.cpp" />
+    <ClCompile Include="ViewPage.Annotate.cpp" />
+    <ClCompile Include="ViewPage.Speech.cpp" />
+    <ClCompile Include="$(GeneratedFilesDir)module.g.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Midl Include="MainPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>MainPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ViewPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ViewPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="MergePage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>MergePage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="SplitPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>SplitPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="OrganizePage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>OrganizePage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="ImagesToPdfPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>ImagesToPdfPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="PdfToImagesPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>PdfToImagesPage.xaml</DependentUpon>
+    </Midl>
+    <Midl Include="SettingsPage.idl">
+      <SubType>Code</SubType>
+      <DependentUpon>SettingsPage.xaml</DependentUpon>
+    </Midl>
+  </ItemGroup>
+  <ItemGroup>
+    <Image Include="Assets\*.png" />
+    <None Include="ThirdPartyNotices.txt">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+    <None Include="..\LICENSE">
+      <DeploymentContent>true</DeploymentContent>
+      <Link>LICENSE</Link>
+    </None>
+    <None Include="Assets\App.ico">
+      <DeploymentContent>true</DeploymentContent>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="Package.StoreAssociation.xml" />
+  </ItemGroup>
+  <!-- Lets Visual Studio show "Package and Publish" for this project. -->
+  <ItemGroup Condition="'$(DisableMsixProjectCapabilityAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <ProjectCapability Include="Msix" />
+  </ItemGroup>
+  <PropertyGroup Condition="'$(DisableHasPackageAndPublishMenuAddedByProject)'!='true' and '$(EnableMsixTooling)'=='true'">
+    <HasPackageAndPublishMenu>true</HasPackageAndPublishMenu>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="$(PkgBuildTools).targets" Condition="Exists('$(PkgBuildTools).targets')" />
+    <Import Project="$(PkgMsix).targets" Condition="Exists('$(PkgMsix).targets')" />
+    <Import Project="$(PkgBase).targets" Condition="Exists('$(PkgBase).targets')" />
+    <Import Project="$(PkgInteractive).targets" Condition="Exists('$(PkgInteractive).targets')" />
+    <Import Project="$(PkgFoundation).targets" Condition="Exists('$(PkgFoundation).targets')" />
+    <Import Project="$(PkgWebView2).targets" Condition="Exists('$(PkgWebView2).targets')" />
+    <Import Project="$(PkgWinUI).targets" Condition="Exists('$(PkgWinUI).targets')" />
+    <Import Project="$(PkgRuntime).targets" Condition="Exists('$(PkgRuntime).targets')" />
+    <Import Project="$(PkgCppWinRT).targets" Condition="Exists('$(PkgCppWinRT).targets')" />
+    <Import Project="$(PkgPdfium).targets" Condition="Exists('$(PkgPdfium).targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(PkgWinUI).targets') Or !Exists('$(PkgCppWinRT).targets') Or !Exists('$(PkgPdfium).targets')"
+           Text="NuGet packages are missing. In Visual Studio: right-click the solution and choose Restore NuGet Packages, then build again." />
+  </Target>
+</Project>

@@ -1,0 +1,11 @@
+namespace SimplePDF
+{
+    [default_interface]
+    runtimeclass MainPage : Microsoft.UI.Xaml.Controls.Page
+    {
+        MainPage();
+        void OpenFile(Windows.Storage.StorageFile file);
+        Boolean CanClose{ get; };
+        void RequestClose();
+    }
+}

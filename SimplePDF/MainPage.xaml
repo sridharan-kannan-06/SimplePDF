@@ -1,0 +1,30 @@
+<Page
+    x:Class="SimplePDF.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Loaded="OnLoaded">
+    <NavigationView x:Name="Nav" IsSettingsVisible="True" IsBackButtonVisible="Collapsed" PaneDisplayMode="LeftCompact"
+                    IsPaneOpen="False" OpenPaneLength="220" SelectionChanged="OnSelectionChanged">
+        <NavigationView.MenuItems>
+            <NavigationViewItem Content="Read" Icon="View" Tag="Read" />
+            <NavigationViewItem Content="Organize pages" Tag="Organize">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xE8A9;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="Merge" Icon="Copy" Tag="Merge" />
+            <NavigationViewItem Content="Split" Icon="Cut" Tag="Split" />
+            <NavigationViewItem Content="Images to PDF" Tag="ImagesToPdf">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xEB9F;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+            <NavigationViewItem Content="PDF to images" Tag="PdfToImages">
+                <NavigationViewItem.Icon>
+                    <FontIcon Glyph="&#xEDE1;" />
+                </NavigationViewItem.Icon>
+            </NavigationViewItem>
+        </NavigationView.MenuItems>
+        <Frame x:Name="ContentFrame" Navigated="OnNavigated" />
+    </NavigationView>
+</Page>
